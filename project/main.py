@@ -22,8 +22,17 @@ from core.network.connection import Connection
 
 # imports de bibliotecas  gerais
 from pathlib import Path
-import asyncio
 import flet as ft
+import asyncio, sys, os
+
+
+os.environ["PYTHONUTF8"] = "1"
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
 
 
 def open_profile(current_id: str) -> dict:
