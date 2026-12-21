@@ -1,63 +1,219 @@
-# Pulse Music
+# Pulse Music 🎵
 
-Projeto desenvolvido como Trabalho de Conclusão de Curso; 
-Efetuando ainda no Ensino Médio Técnico Integrado (Informática);
-No Instituto Federal do Paraná - Campus Jacarezinho.
+**Um reprodutor de música para Windows que integra reprodução de áudio, organização de bibliotecas musicais e informações complementares sobre as músicas.**
 
-Este ainda é um trabalho em desenvolvimento, portanto, pode conter erros, explicações rasas e funcionalidades pré-implementadas ou em fase beta de desenvolvimento.
-As versões estáveis estão destacadas no título em caixa alta (ESTÁVEL ou FINAL).
+O Pulse Music é um projeto desenvolvido como Trabalho de Conclusão de Curso (TCC) no curso Técnico em Informática do Instituto Federal do Paraná (IFPR) — Campus Jacarezinho, finalizado no ano de 2026.
 
-# Ateção!
+A aplicação foi desenvolvida com o objetivo de oferecer uma experiência de reprodução musical integrada ao gerenciamento e à apresentação de informações musicais, utilizando metadados dos próprios arquivos de áudio e dados complementares obtidos por meio de APIs.
 
-Observe o .gitignore se for usar o código;
-No repostório está subindo apenas arquivos de exemplos;
-O exemplos estão para suprir quaisquer vazamento de dados captados;
+O projeto foi disponibilizado publicamente com seu código-fonte aberto e uma versão executável para utilização no Windows.
+
+---
+
+## 🎓 Contexto acadêmico
+
+O Pulse Music é resultado de um processo de desenvolvimento iniciado com um reprodutor básico de arquivos de áudio em Python e ampliado progressivamente por meio de diferentes trabalhos acadêmicos.
+
+Ao longo desse processo, foram desenvolvidos e aprimorados algoritmos de filtragem textual, identificação musical, manipulação de metadados, integração com APIs e gerenciamento de informações.
+
+A versão final consolidou esses estudos em uma aplicação desktop funcional, reunindo reprodução musical e funcionalidades complementares em um único ambiente.
+
+**Instituição:** Instituto Federal do Paraná — IFPR  
+**Campus:** Jacarezinho  
+**Curso:** Técnico em Informática  
+**Ano:** 2026
+
+---
+
+## 📄 Licença e finalidade
+
+O Pulse Music foi desenvolvido como um projeto acadêmico, sem finalidade comercial, no contexto do Trabalho de Conclusão de Curso do autor.
+
+Sua disponibilização pública tem como finalidade permitir que outras pessoas conheçam, testem e consultem o projeto e seu código-fonte.
+
+O projeto utiliza recursos e serviços de terceiros, incluindo bibliotecas, APIs e fontes externas de informações musicais. Os respectivos direitos e condições de utilização desses recursos permanecem vinculados aos seus responsáveis.
+
+---
+
+## ✨ Funcionalidades
+
+### 🎧 Reprodução musical
+- Reprodução de arquivos de áudio locais.
+- Organização e acesso às músicas por meio da biblioteca musical.
+- Integração da reprodução com as demais funcionalidades da aplicação.
+
+### 📚 Gerenciamento musical
+- Criação, edição e exclusão de playlists.
+- Gerenciamento de artistas e álbuns.
+- Organização de músicas favoritas.
+- Pesquisa de músicas.
+- Acesso às músicas por meio de suas respectivas playlists.
+
+### 🎼 Informações complementares
+- Identificação de títulos e artistas.
+- Recuperação de informações sobre álbuns.
+- Obtenção de imagens de artistas e álbuns.
+- Extração de capas diretamente dos metadados dos arquivos de áudio.
+- Exibição de letras musicais.
+- Tradução de letras.
+
+### ⚙️ Configurações e contas
+- Gerenciamento de contas locais de usuário.
+- Adição e alteração de contas.
+- Edição de informações da conta.
+- Configurações gerais da aplicação.
+- Acesso às informações sobre o Pulse Music e ao suporte.
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+O desenvolvimento foi realizado utilizando Python tanto no back-end quanto na integração dos diferentes componentes da aplicação.
+
+| Tecnologia / Biblioteca | Aplicação |
+|---|---|
+| Python | Linguagem principal do projeto |
+| Flet | Desenvolvimento da interface gráfica |
+| Flutter | Base de renderização utilizada pelo Flet |
+| Pyglet | Reprodução de áudio |
+| Mutagen | Extração e manipulação de metadados musicais |
+| Regex (`re`) | Filtragem e normalização de informações textuais |
+| LyricsGenius | Auxílio na obtenção de letras musicais |
+| Deep Translator | Tradução de letras musicais |
+| Deezer API | Obtenção e validação de informações musicais |
+| Genius | Fonte utilizada para obtenção de letras musicais |
+| JSON | Armazenamento e organização de dados locais |
+| Named Pipes | Comunicação entre processos da aplicação |
+
+---
+
+## 🧠 Processamento e gerenciamento de metadados
+
+Uma das principais características do Pulse Music é o algoritmo responsável pela identificação, filtragem, classificação e enriquecimento das informações musicais.
+
+Esse algoritmo foi desenvolvido e aprimorado ao longo de diferentes trabalhos acadêmicos, até sua integração à aplicação final.
+
+Seu funcionamento é estruturado em um modelo de **pipeline**, dividindo o processamento em etapas independentes.
+
+### Etapas do processamento
+
+1. **Identificação e filtragem textual:** análise dos nomes dos arquivos, removendo caracteres, emojis, expressões promocionais e outros elementos desnecessários.
+2. **Separação das informações:** identificação e separação dos títulos das músicas e respectivos artistas.
+3. **Validação e enriquecimento:** utilização da API da Deezer para auxiliar na identificação de artistas quando a filtragem inicial não apresenta resultados suficientes.
+4. **Extração de metadados:** recuperação de informações incorporadas aos arquivos de áudio, incluindo capas musicais.
+5. **Obtenção de informações complementares:** pesquisa de imagens de artistas, álbuns e demais informações relacionadas às músicas.
+6. **Armazenamento:** organização dos dados obtidos para utilização posterior pela aplicação.
+
+A estruturação em pipeline permite separar responsabilidades, facilitar a manutenção e melhorar o controle sobre os dados processados.
+
+### Armazenamento e otimização
+
+Para evitar que todas as informações precisassem ser processadas novamente a cada inicialização, foram implementados mecanismos de armazenamento local.
+
+Os arquivos JSON são utilizados para organizar informações musicais, álbuns, letras e configurações da aplicação.
+
+Além disso, determinadas informações musicais são gravadas diretamente nos arquivos de áudio como novos metadados, facilitando sua recuperação em utilizações posteriores.
+
+As imagens obtidas também são organizadas em diretórios próprios.
+
+Essa abordagem contribui para reduzir requisições repetitivas, agilizar o carregamento das informações e diminuir o tempo de processamento.
+
+---
+
+## 🏗️ Arquitetura e comunicação entre processos
+
+O Pulse Music utiliza serviços auxiliares independentes para separar determinadas operações do fluxo principal da aplicação.
+
+A comunicação entre o aplicativo principal e esses serviços é realizada por meio de **Named Pipes**, permitindo a troca de informações entre processos executáveis.
+
+### Serviço de áudio
+
+O serviço `audio-main.exe` é responsável pelo processamento de reprodução musical.
+
+Ao receber uma solicitação do aplicativo principal, o serviço executa a operação de áudio de maneira independente.
+
+Essa separação foi adotada para reduzir possíveis interferências entre a interface gráfica e a reprodução musical, contribuindo para maior estabilidade durante a utilização.
+
+### Serviço de informações
+
+O serviço `information-main.exe` é responsável pelo gerenciamento de informações e credenciais utilizadas em determinados recursos da aplicação.
+
+As credenciais são mantidas nesse serviço auxiliar, reduzindo sua exposição direta nos arquivos e no código da aplicação principal.
+
+O aplicativo realiza as solicitações necessárias por meio da comunicação entre processos.
+
+---
+
+## 📝 Letras musicais e tradução
+
+O Pulse Music possui uma funcionalidade de identificação e exibição de letras musicais.
+
+A aplicação utiliza informações de identificação da música, principalmente título e artista, para realizar consultas à fonte externa utilizada no projeto.
+
+Quando uma letra é obtida, seu conteúdo é armazenado localmente em arquivos JSON, permitindo que seja recuperado posteriormente sem a necessidade de repetir a consulta.
+
+As letras são apresentadas diretamente na interface da aplicação, junto às informações da música correspondente.
+
+A aplicação também disponibiliza um recurso de tradução, permitindo apresentar o conteúdo em outro idioma.
+
+**Observação:** as letras são conteúdos de terceiros. O Pulse Music não reivindica sua autoria. Essa funcionalidade foi desenvolvida e mantida no contexto acadêmico do projeto. A aplicação não oferece uma funcionalidade própria de exportação ou download das letras.
+
+---
+
+## 📊 Avaliação de usabilidade
+
+Durante o desenvolvimento do Pulse Music, foi realizada uma avaliação inicial da usabilidade percebida utilizando o método **System Usability Scale (SUS)**.
+
+A avaliação contou com a participação de 11 alunos do último ano do Ensino Médio, que puderam utilizar as funcionalidades da aplicação e, posteriormente, responder a um questionário composto por 10 questões do instrumento SUS e uma questão aberta opcional.
+
+<!-- <details> -->
+<summary><strong>Resultados obtidos</strong></summary>
+
+| Indicador | Resultado |
+|---|---:|
+| Participantes | 11 |
+| Menor pontuação individual | 82,5 |
+| Maior pontuação individual | 97,5 |
+| Pontuação média geral | **91,36** |
+| Classificação geral | Melhor imaginável |
+
+A pontuação média de 91,36 pontos enquadrou-se na classificação "melhor imaginável" utilizada no estudo.
+
+Os resultados indicaram uma percepção favorável dos participantes em relação à usabilidade e à experiência de utilização do Pulse Music.
+
+<!-- </details> -->
 
 
-# Qual a proposta?
 
-A proposta consiste no desenvolvimento de um plyer de música;
-Baseia-se na linguagem de programação Python para back-end;
-Utiliza-se de um framework do Python (FLET) para criar a interface gráfica;
-Usa de arquivos .json para armazenamento de dados temporários e locais, além de arquivos .png/.jpg e base64 para imagens locais.
+<!-- --- -->
 
-A base operacional do player é inspirada em players/reprodutores tradicionais.
-EX: Reprodutor Multimídia do Windows, Sansung Music, Reprodutor MP3 entre outros...
+<!-- ## 💻 Código-fonte
 
+O código-fonte do Pulse Music está disponível publicamente no GitHub.
 
-# Modelo de captação de dados e gerenciamento de metadados
+[**Acessar repositório — Otavio-Barboza/pulse-music**](https://github.com/Otavio-Barboza/pulse-music)
 
-Modelo base de captação de dados: Pipeline estruturado em fases.
+O repositório permite consultar a implementação, a organização dos arquivos e os recursos utilizados durante o desenvolvimento. -->
 
-Para enriquecimento e diferencial, foi aplicado o uso das APIs:
--> Deezer (artistas e álbuns);
--> Genius (letra da música);
+---
 
-Outra fonte de dados são os metadados utilizados, principalmente buscando obter o máximo de informações de cada música;
-Dentre os metadados predominam os modelos ID3. Os metadados são captado em:
+## 🔮 Trabalhos futuros
 
-(a) Título da música / nome intregral do arquivo .mp3;
-(b) Artista embutido nativamente;
-(c) Imagem da capa da música;
+Embora os objetivos inicialmente estabelecidos tenham sido alcançados, o desenvolvimento do Pulse Music apresenta possibilidades de continuidade.
 
-Um modelo aplicado além do requerimento das APIs, onde a Genius possui a sua operação específica, e a Deezer, funcionando mais como um fallback (validador).
-Antes de usar a API da Deezer, no processo da captação do dados, é executado classificações e filtragens (via re [biblioteca do Python] / regex) do nome do arquivo .mp3 ou do título, com isso pode-se obter artista e nome da música, o que é posteriormente requerido a Deezer, captado as imagens além dela atuar como validador junto a similaridade (SequenceMatcher) para definir o dado final.
+Entre as perspectivas identificadas no trabalho acadêmico, destacam-se:
 
-Quando passado toda essa execução, possui a gravação dos dados em arquivo do formato JSON, e gerenciamento de dados em memória, o que facilita na exibição destes na aplicação.
+- Ampliação dos recursos online associados às contas de usuário.
+- Possibilidade de acessar informações complementares de maneira online.
+- Compartilhamento de playlists entre diferentes usuários.
+- Aprimoramento e manutenção das funcionalidades existentes.
 
-OBS: Os dados captados são inseridos diretamente ao arquivo de música, o que permite uma releitura futura mais rápida, matendo fluidez do app.
+---
 
-Um recurso dinâmico, é o scanner, atuando como um monitor em tempo real, onde o usuário pode adicionar ou remover as músicas da pasta com o aplicativo aberto, assim a aplicação realizando todos os tramites automaticamente.
+## 🚀 Download
 
+O Pulse Music possui uma versão executável disponibilizada para utilização no Windows.
 
-# Operação do Player
+Acesse a seção de releases do repositório para consultar e obter a versão disponibilizada:
 
-I. O player lê a pasta de músicas (sua playlist) e aplica um algoritmo que capta todos os dados (artistas, álbuns e suas imagens).
-A letra da música é captada ao tocar a música (para aliviar o alto fluxo de componentes em operação simultânea). --- (Funcionalidade ainda falta ser reimplementada).
-II. Voçê pode criar múltiplas playlists e personalizá-las com as imagens de capa musical e álbum além da cofiguração da cor de fundo do card da playlist e sua opacidade da cor (senão existir alguma img salva, possui imagem e cor definidas por padrão).
-III. A aplicação possui a visualização de artistas e álbuns (imagens) e cada um com as suas músicas que forem possíveis de serem identificadas.
-IV. A reprodução básica de áudio está presente, além da opção de favoritar e ouvir por artista ou álbum (AINDA EM REIMPLEMENTAÇÃO).
-V. Possui recurso de pesquisar músicas, redirecionando a pesquisa no YouTube conforme a música atribuída.
-VI. Possui overlays interativos para informação e avisos.
-VII. A tela de configurações para gerenciamento de login, personalização (AINDA A SER IMPLEMENTADO), suporte (envio de email), configurações gerais e sobre o aplicativo.
-VIII. Também há a possibilidade de visualizar a letra da música.
+[**Baixar Pulse Music — Releases**](https://github.com/Otavio-Barboza/pulse-music/releases/tag/v1)
